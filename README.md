@@ -1,0 +1,82 @@
+# Memecoin MCP Server
+
+Memecoin MCP server for Claude, Cursor, Windsurf and any AI agent: pump.fun launches, rug checks, holders, bundles, dev history, wallet PnL and trending coins as tools. Hosted, or local via stdio.
+
+<p>
+  <a href="https://memecoinapi.com"><b>Powered by memecoinapi.com</b></a>: one API for pump.fun and every memecoin launchpad.
+  &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
+</p>
+
+![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+
+## Hosted (no install)
+
+The server runs at `https://api.memecoinapi.com/mcp` (Streamable HTTP). Clients that speak remote MCP can use it directly:
+
+```bash
+claude mcp add --transport http memecoin https://api.memecoinapi.com/mcp --header "Authorization: Bearer c2a_your_key"
+```
+
+## Local (stdio)
+
+For clients that only run local servers, this package is a tiny stdio bridge to the hosted one.
+
+**Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`.cursor/mcp.json`), **Windsurf**:
+
+```json
+{
+  "mcpServers": {
+    "memecoin": {
+      "command": "npx",
+      "args": ["-y", "github:blixtrade/memecoin-mcp-server"],
+      "env": { "MEMECOINAPI_KEY": "c2a_your_key" }
+    }
+  }
+}
+```
+
+**Claude Code**:
+
+```bash
+claude mcp add memecoin -e MEMECOINAPI_KEY=c2a_your_key -- npx -y github:blixtrade/memecoin-mcp-server
+```
+
+Then ask things like *"Is 8o9Y...pump safe to buy?"*, *"Who were the first buyers of this coin?"* or *"What is trending on pump.fun right now?"*. The tool list comes from the server, so new endpoints show up without updating this package. Details: [memecoinapi.com/mcp](https://memecoinapi.com/mcp/).
+
+## More free tools
+
+- [memecoin-api](https://github.com/blixtrade/memecoin-api)
+- [pumpfun-new-tokens](https://github.com/blixtrade/pumpfun-new-tokens)
+- [memecoin-safety-score](https://github.com/blixtrade/memecoin-safety-score)
+- [pumpfun-bonding-curve](https://github.com/blixtrade/pumpfun-bonding-curve)
+- [memecoin-bundle-checker](https://github.com/blixtrade/memecoin-bundle-checker)
+- [pumpfun-sniper-checker](https://github.com/blixtrade/pumpfun-sniper-checker)
+- [pumpfun-dev-checker](https://github.com/blixtrade/pumpfun-dev-checker)
+- [memecoin-trending](https://github.com/blixtrade/memecoin-trending)
+- [memecoin-holders](https://github.com/blixtrade/memecoin-holders)
+- [memecoin-honeypot-checker](https://github.com/blixtrade/memecoin-honeypot-checker)
+- [pumpfun-graduation-tracker](https://github.com/blixtrade/pumpfun-graduation-tracker)
+- [pumpfun-stream](https://github.com/blixtrade/pumpfun-stream)
+- [memecoin-wallet-pnl](https://github.com/blixtrade/memecoin-wallet-pnl)
+- [memecoin-price](https://github.com/blixtrade/memecoin-price)
+- [pumpfun-creator-fees](https://github.com/blixtrade/pumpfun-creator-fees)
+- [memecoin-launchpad-tracker](https://github.com/blixtrade/memecoin-launchpad-tracker)
+- [pumpfun-api](https://github.com/blixtrade/pumpfun-api)
+- [memecoin-scanner](https://github.com/blixtrade/memecoin-scanner)
+- [smart-money-tracker](https://github.com/blixtrade/smart-money-tracker)
+- [pumpfun-sniper-alerts](https://github.com/blixtrade/pumpfun-sniper-alerts)
+- [memecoin-telegram-bot](https://github.com/blixtrade/memecoin-telegram-bot)
+- [pumpfun-discord-alerts](https://github.com/blixtrade/pumpfun-discord-alerts)
+- [memecoin-portfolio-tracker](https://github.com/blixtrade/memecoin-portfolio-tracker)
+- [memecoin-copycat-checker](https://github.com/blixtrade/memecoin-copycat-checker)
+- [memecoin-api-python](https://github.com/blixtrade/memecoin-api-python)
+
+## Contributing
+
+Issues and pull requests are welcome. If this saved you time, a star helps other people find it.
+
+Not affiliated with pump.fun, Telegram, Discord or any launchpad named here. Nothing here is financial advice.
+
+## License
+
+MIT

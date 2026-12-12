@@ -1,0 +1,42 @@
+import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
+import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
+export { API, KEY_URL, MemecoinApiError };
+
+export const MCP_URL = API + '/mcp';
+export const USAGE = 'Usage: memecoin-mcp-server   (stdio MCP server; forwards to ' + 'https://api.memecoinapi.com/mcp)';
+
+let session = null;
+
+/** Forward one JSON-RPC message to the hosted MCP server. Returns the reply objects (none for a notification). */
+export async function forward(msg, { key = process.env.MEMECOINAPI_KEY } = {}) {
+  const r = await fetch(MCP_URL, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'memecoin-mcp-server', ...(key ? { authorization: 'Bearer ' + key } : {}), ...(session ? { 'mcp-session-id': session } : {}) },
+    body: JSON.stringify(msg),
+  });
+  session = r.headers.get('mcp-session-id') || session;
+  if (r.status === 202) return [];
+  const text = await r.text();
+  if (!text.trim()) return [];
+  if ((r.headers.get('content-type') || '').includes('text/event-stream')) return text.split(/\r?\n/).filter((l) => l.startsWith('data:')).map((l) => JSON.parse(l.slice(5)));
+  try { return [JSON.parse(text)]; } catch { return msg.id != null ? [{ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: 'HTTP ' + r.status + ': ' + text.slice(0, 200) } }] : []; }
+}
+
+/** stdio loop: one JSON-RPC message per line in, replies out. */
+export async function serve({ input = process.stdin, output = process.stdout } = {}) {
+  let buf = '';
+  input.setEncoding?.('utf8');
+  for await (const chunk of input) {
+    buf += chunk;
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+      if (!line) continue;
+      let msg; try { msg = JSON.parse(line); } catch { continue; }
+      try { for (const out of await forward(msg)) output.write(JSON.stringify(out) + '\n'); }
+      catch (e) { if (msg.id != null) output.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: e.message } }) + '\n'); }
+    }
+  }
+}
+
+export async function run() { await serve(); return null; }
