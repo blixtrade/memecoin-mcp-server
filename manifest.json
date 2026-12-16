@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.3",
+  "name": "memecoin-mcp-server",
+  "display_name": "Memecoin API MCP Server",
+  "version": "1.0.2",
+  "description": "Solana & pump.fun memecoin MCP server: launches, safety scores, holders, bundles, devs, wallet PnL.",
+  "author": {
+    "name": "Blix Trade",
+    "url": "https://blixvip.com"
+  },
+  "homepage": "https://memecoinapi.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blixtrade/memecoin-mcp-server"
+  },
+  "support": "https://github.com/blixtrade/memecoin-mcp-server/issues",
+  "license": "MIT",
+  "keywords": [
+    "solana",
+    "pumpfun",
+    "memecoin",
+    "mcp",
+    "crypto"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/cli.js"
+      ],
+      "env": {
+        "MEMECOINAPI_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Memecoin API Key",
+      "description": "Free API key from https://memecoinapi.com/keys.",
+      "sensitive": true,
+      "required": true,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}
