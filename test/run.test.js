@@ -10,3 +10,9 @@ process.env.MEMECOINAPI_KEY = 'c2a_test';
 test('forwards with the key and keeps the session', async () => { calls = []; const r = await forward({ jsonrpc: '2.0', id: 1, method: 'tools/list' }); assert.equal(r[0].result.tools[0].name, 'memecoin_safety'); assert.equal(calls[0].url, MCP_URL); assert.equal(calls[0].init.headers.authorization, 'Bearer c2a_test'); await forward({ jsonrpc: '2.0', id: 2, method: 'ping' }); assert.equal(calls[1].init.headers['mcp-session-id'], 's1'); });
 test('notifications get no reply', async () => { assert.deepEqual(await forward({ jsonrpc: '2.0', method: 'notifications/initialized' }), []); });
 test('stdio loop', async () => { let out = ''; const w = new Writable({ write(c, _, cb) { out += c; cb(); } }); await serve({ input: Readable.from(['{"jsonrpc":"2.0","id":7,"method":"tools/list"}\n']), output: w }); assert.equal(JSON.parse(out.trim()).id, 7); });
+test('malformed JSON receives a parse error', async () => {
+  let out = '';
+  const output = new Writable({ write(chunk, _, done) { out += chunk; done(); } });
+  await serve({ input: Readable.from(['{not-json\n']), output });
+  assert.deepEqual(JSON.parse(out.trim()), { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
+});
