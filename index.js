@@ -8,11 +8,12 @@ export const USAGE = 'Usage: memecoin-mcp-server   (stdio MCP server; forwards t
 let session = null;
 
 /** Forward one JSON-RPC message to the hosted MCP server. Returns the reply objects (none for a notification). */
-export async function forward(msg, { key = process.env.MEMECOINAPI_KEY } = {}) {
+export async function forward(msg, { key = process.env.MEMECOINAPI_KEY, timeoutMs = 30000 } = {}) {
   const r = await fetch(MCP_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'memecoin-mcp-server', ...(key ? { authorization: 'Bearer ' + key } : {}), ...(session ? { 'mcp-session-id': session } : {}) },
     body: JSON.stringify(msg),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   session = r.headers.get('mcp-session-id') || session;
   if (r.status === 202) return [];
