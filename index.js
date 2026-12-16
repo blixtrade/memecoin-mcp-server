@@ -19,7 +19,16 @@ export async function forward(msg, { key = process.env.MEMECOINAPI_KEY, timeoutM
   if (r.status === 202) return [];
   const text = await r.text();
   if (!text.trim()) return [];
-  if ((r.headers.get('content-type') || '').includes('text/event-stream')) return text.split(/\r?\n/).filter((l) => l.startsWith('data:')).map((l) => JSON.parse(l.slice(5)));
+  if ((r.headers.get('content-type') || '').includes('text/event-stream')) {
+    const replies = [];
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.startsWith('data:')) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === '[DONE]') continue;
+      try { replies.push(JSON.parse(payload)); } catch { /* Ignore malformed frames, keep valid replies. */ }
+    }
+    return replies;
+  }
   try { return [JSON.parse(text)]; } catch { return msg.id != null ? [{ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: 'HTTP ' + r.status + ': ' + text.slice(0, 200) } }] : []; }
 }
 
