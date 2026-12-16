@@ -8,11 +8,12 @@ export const USAGE = 'Usage: memecoin-mcp-server   (stdio MCP server; forwards t
 let session = null;
 
 /** Forward one JSON-RPC message to the hosted MCP server. Returns the reply objects (none for a notification). */
-export async function forward(msg, { key = process.env.MEMECOINAPI_KEY } = {}) {
-  const r = await fetch(MCP_URL, {
+export async function forward(msg, { key = process.env.MEMECOINAPI_KEY, url = MCP_URL, timeoutMs = 30000 } = {}) {
+  const r = await fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'memecoin-mcp-server', ...(key ? { authorization: 'Bearer ' + key } : {}), ...(session ? { 'mcp-session-id': session } : {}) },
     body: JSON.stringify(msg),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   session = r.headers.get('mcp-session-id') || session;
   if (r.status === 202) return [];
@@ -23,7 +24,7 @@ export async function forward(msg, { key = process.env.MEMECOINAPI_KEY } = {}) {
 }
 
 /** stdio loop: one JSON-RPC message per line in, replies out. */
-export async function serve({ input = process.stdin, output = process.stdout } = {}) {
+export async function serve({ input = process.stdin, output = process.stdout, key, url, timeoutMs } = {}) {
   let buf = '';
   input.setEncoding?.('utf8');
   for await (const chunk of input) {
@@ -33,7 +34,7 @@ export async function serve({ input = process.stdin, output = process.stdout } =
       const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
       if (!line) continue;
       let msg; try { msg = JSON.parse(line); } catch { continue; }
-      try { for (const out of await forward(msg)) output.write(JSON.stringify(out) + '\n'); }
+      try { for (const out of await forward(msg, { key, url, timeoutMs })) output.write(JSON.stringify(out) + '\n'); }
       catch (e) { if (msg.id != null) output.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: e.message } }) + '\n'); }
     }
   }
