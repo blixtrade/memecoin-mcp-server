@@ -7,7 +7,12 @@ Memecoin MCP server for Claude, Cursor, Windsurf and any AI agent: pump.fun laun
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
 </p>
 
-![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![GitHub stars](https://img.shields.io/github/stars/blixtrade/memecoin-mcp-server?style=flat&color=14f195)](https://github.com/blixtrade/memecoin-mcp-server/stargazers) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.blixtrade%2Fmemecoin--mcp--server-8b5cf6)](https://registry.modelcontextprotocol.io/v0/servers?search=blixtrade) [![Tests](https://github.com/blixtrade/memecoin-mcp-server/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/memecoin-mcp-server/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="memecoin-mcp-server terminal demo" width="820">
+</p>
+
 
 ## Hosted (no install)
 
