@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - memecoinApiKey
+    properties:
+      memecoinApiKey:
+        type: string
+        title: Memecoin API Key
+        description: Free daily API key from https://memecoinapi.com/keys
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['cli.js'],
+      env: { MEMECOINAPI_KEY: config.memecoinApiKey }
+    })
