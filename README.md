@@ -7,7 +7,7 @@ Memecoin MCP server for Claude, Cursor, Windsurf and any AI agent: pump.fun laun
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
 </p>
 
-[![GitHub stars](https://img.shields.io/github/stars/blixtrade/memecoin-mcp-server?style=flat&color=14f195)](https://github.com/blixtrade/memecoin-mcp-server/stargazers) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.blixtrade%2Fmemecoin--mcp--server-8b5cf6)](https://registry.modelcontextprotocol.io/v0/servers?search=blixtrade) [![Tests](https://github.com/blixtrade/memecoin-mcp-server/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/memecoin-mcp-server/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![npm version](https://img.shields.io/npm/v/memecoin-mcp-server?color=14f195)](https://www.npmjs.com/package/memecoin-mcp-server) [![npm downloads](https://img.shields.io/npm/dm/memecoin-mcp-server)](https://www.npmjs.com/package/memecoin-mcp-server) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/memecoin-mcp-server?style=flat&color=14f195)](https://github.com/blixtrade/memecoin-mcp-server/stargazers) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.blixtrade%2Fmemecoin--mcp--server-8b5cf6)](https://registry.modelcontextprotocol.io/v0/servers?search=blixtrade) [![Tests](https://github.com/blixtrade/memecoin-mcp-server/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/memecoin-mcp-server/actions/workflows/test.yml) ![license](https://img.shields.io/badge/license-MIT-green) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 <p align="center">
   <img src="assets/demo.svg" alt="memecoin-mcp-server terminal demo" width="820">
@@ -33,7 +33,7 @@ For clients that only run local servers, this package is a tiny stdio bridge to 
   "mcpServers": {
     "memecoin": {
       "command": "npx",
-      "args": ["-y", "github:blixtrade/memecoin-mcp-server"],
+      "args": ["-y", "memecoin-mcp-server"],
       "env": { "MEMECOINAPI_KEY": "c2a_your_key" }
     }
   }
@@ -43,7 +43,7 @@ For clients that only run local servers, this package is a tiny stdio bridge to 
 **Claude Code**:
 
 ```bash
-claude mcp add memecoin -e MEMECOINAPI_KEY=c2a_your_key -- npx -y github:blixtrade/memecoin-mcp-server
+claude mcp add memecoin -e MEMECOINAPI_KEY=c2a_your_key -- npx -y memecoin-mcp-server
 ```
 
 Then ask things like *"Is 8o9Y...pump safe to buy?"*, *"Who were the first buyers of this coin?"* or *"What is trending on pump.fun right now?"*. The tool list comes from the server, so new endpoints show up without updating this package. Details: [memecoinapi.com/mcp](https://memecoinapi.com/mcp/).
