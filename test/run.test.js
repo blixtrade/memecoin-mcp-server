@@ -31,12 +31,14 @@ test('malformed JSON receives a parse error', async () => {
 
 test('stalled upstream request times out', async () => {
   const original = globalThis.fetch;
+  const keepAlive = setTimeout(() => {}, 5000);
   globalThis.fetch = (_url, { signal }) => new Promise((_resolve, reject) => {
     signal.addEventListener('abort', () => reject(signal.reason), { once: true });
   });
   try {
     await assert.rejects(forward({ jsonrpc: '2.0', id: 8, method: 'ping' }, { timeoutMs: 25 }), (error) => error.name === 'TimeoutError');
   } finally {
+    clearTimeout(keepAlive);
     globalThis.fetch = original;
   }
 });
