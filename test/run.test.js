@@ -53,6 +53,48 @@ test('SSE parser skips empty, done, and malformed frames', async () => {
   }
 });
 
+async function serveChunks(chunks) {
+  calls = [];
+  let out = '';
+  const output = new Writable({ write(chunk, _, done) { out += chunk; done(); } });
+  await serve({ input: Readable.from(chunks), output });
+  return out.trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
+}
+
+test('serve replies to a single request without a trailing newline', async () => {
+  const replies = await serveChunks(['{"jsonrpc":"2.0","id":11,"method":"ping"}']);
+  assert.deepEqual(replies.map(reply => reply.id), [11]);
+  assert.ok(replies[0].result);
+  assert.equal(calls.length, 1);
+});
+
+test('serve dispatches a split final request once and in order', async () => {
+  const replies = await serveChunks([
+    '{"jsonrpc":"2.0","id":12,"method":"ping"}\r\n{"jsonrpc":"2.0",',
+    '"id":13,"method":"ping"}  ',
+  ]);
+  assert.deepEqual(replies.map(reply => reply.id), [12, 13]);
+  assert.equal(calls.length, 2);
+});
+
+test('serve ignores a whitespace-only tail', async () => {
+  const replies = await serveChunks(['{"jsonrpc":"2.0","id":14,"method":"ping"}\n \t']);
+  assert.deepEqual(replies.map(reply => reply.id), [14]);
+  assert.equal(calls.length, 1);
+});
+
+test('serve forwards an unterminated notification without writing a reply', async () => {
+  assert.deepEqual(await serveChunks(['{"jsonrpc":"2.0","method":"notifications/initialized"}']), []);
+  assert.equal(calls.length, 1);
+});
+
+test('serve reports malformed final JSON', async () => {
+  assert.deepEqual(await serveChunks(['{bad']), [
+    { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } },
+  ]);
+  assert.equal(calls.length, 0);
+});
+
 test('serve forwards key, URL, and timeout options', async () => {
   calls = [];
   const output = new Writable({ write(_chunk, _encoding, done) { done(); } });

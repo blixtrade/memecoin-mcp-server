@@ -34,22 +34,34 @@ export async function forward(msg, { key = process.env.MEMECOINAPI_KEY, url = MC
 
 /** stdio loop: one JSON-RPC message per line in, replies out. */
 export async function serve({ input = process.stdin, output = process.stdout, key, url, timeoutMs } = {}) {
+  async function dispatch(line) {
+    if (!line) return;
+    let msg;
+    try { msg = JSON.parse(line); } catch {
+      output.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) + '\n');
+      return;
+    }
+    try {
+      const replies = await forward(msg, { key, url, timeoutMs });
+      for (const reply of replies) output.write(JSON.stringify(reply) + '\n');
+    } catch (e) {
+      if (msg.id != null) {
+        output.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: e.message } }) + '\n');
+      }
+    }
+  }
+
   let buf = '';
   input.setEncoding?.('utf8');
   for await (const chunk of input) {
     buf += chunk;
     let i;
     while ((i = buf.indexOf('\n')) >= 0) {
-      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
-      if (!line) continue;
-      let msg; try { msg = JSON.parse(line); } catch {
-        output.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) + '\n');
-        continue;
-      }
-      try { for (const out of await forward(msg, { key, url, timeoutMs })) output.write(JSON.stringify(out) + '\n'); }
-      catch (e) { if (msg.id != null) output.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: e.message } }) + '\n'); }
+      await dispatch(buf.slice(0, i).trim());
+      buf = buf.slice(i + 1);
     }
   }
+  await dispatch(buf.trim());
 }
 
 export async function run() { await serve(); return null; }
