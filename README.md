@@ -1,5 +1,7 @@
 # Memecoin MCP Server
 
+[![Memecoin MCP Server](https://glama.ai/mcp/servers/blixtrade/memecoin-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/blixtrade/memecoin-mcp-server)
+
 Memecoin MCP server for Claude, Cursor, Windsurf and any AI agent: pump.fun launches, rug checks, holders, bundles, dev history, wallet PnL and trending coins as tools. Hosted, or local via stdio.
 
 <p>
