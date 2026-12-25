@@ -1,0 +1,31 @@
+# Memecoin API MCP Server (Hosted & Stdio)
+
+> Full Memecoin API MCP server for Claude, Cursor & Windsurf: pump.fun launches, rug checks, holders, bundles, dev history, wallet PnL & trending coins.
+
+- Repository: https://github.com/blixtrade/memecoin-mcp-server
+- Landing Page: https://blixtrade.github.io/memecoin-mcp-server/
+- Ecosystem Hub (45+ tools): https://blixtrade.github.io
+- Organization: https://github.com/blixtrade
+- License: MIT (Zero runtime dependencies, zero API keys required)
+
+## Quick Run (CLI)
+
+```bash
+npx -y memecoin-mcp-server --help
+```
+
+## Claude Desktop / Cursor / Windsurf MCP Config
+
+```json
+{
+  "mcpServers": {
+    "memecoin-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "memecoin-mcp-server"
+      ]
+    }
+  }
+}
+```
