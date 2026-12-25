@@ -1,34 +1,24 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.blixtrade/memecoin-mcp-server",
-  "title": "Memecoin API MCP Server",
-  "description": "Solana & pump.fun memecoin MCP server: launches, safety scores, holders, bundles, devs, wallet PnL.",
-  "version": "1.0.2",
-  "websiteUrl": "https://memecoinapi.com",
+  "title": "Memecoin API MCP Server (Hosted & Stdio)",
+  "description": "Full Memecoin API MCP server for Claude, Cursor & Windsurf: pump.fun launches, rug checks, holders, bundles, dev history, wallet PnL & trending coins.",
+  "version": "1.0.0",
+  "websiteUrl": "https://blixtrade.github.io/memecoin-mcp-server/",
   "repository": {
     "url": "https://github.com/blixtrade/memecoin-mcp-server",
-    "source": "github",
-    "id": "1493579823"
+    "source": "github"
   },
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "memecoin-mcp-server",
-      "version": "1.0.2",
+      "version": "1.0.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "MEMECOINAPI_KEY",
-          "description": "API key from https://memecoinapi.com/keys (free daily tier available).",
-          "isRequired": true,
-          "isSecret": true,
-          "format": "string"
-        }
-      ]
+      }
     }
   ]
 }
