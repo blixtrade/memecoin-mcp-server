@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Memecoin API MCP Server (Hosted & Stdio)"
+message: "If you use this software in research, trading bots, or AI agents, please cite it using this metadata."
+type: software
+authors:
+  - name: "Blix Trade"
+    website: "https://blixtrade.github.io"
+repository-code: "https://github.com/blixtrade/memecoin-mcp-server"
+url: "https://blixtrade.github.io/memecoin-mcp-server/"
+license: MIT
+version: "1.0.0"
+keywords:
+  - memecoin
+  - solana
+  - pumpfun
+  - mcp
+  - memecoin-api
+  - claude
