@@ -103,3 +103,26 @@ test('serve forwards key, URL, and timeout options', async () => {
   assert.equal(calls[0].init.headers.authorization, 'Bearer k_test');
   assert.ok(calls[0].init.signal);
 });
+
+test('default URL follows MEMECOINAPI_URL set after import', async () => {
+  const original = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (url, init) => { seen.push({ url: String(url), session: init.headers['mcp-session-id'] || null }); return new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result: {} }), { status: 200, headers: { 'content-type': 'application/json', 'mcp-session-id': 'sess-staging' } }); };
+  process.env.MEMECOINAPI_URL = 'https://staging.example.test';
+  try {
+    await forward({ jsonrpc: '2.0', id: 1, method: 'ping' });
+    assert.equal(seen[0].url, 'https://staging.example.test/mcp');
+    await forward({ jsonrpc: '2.0', id: 2, method: 'ping' });
+    assert.equal(seen[1].session, 'sess-staging');
+    await forward({ jsonrpc: '2.0', id: 3, method: 'ping' }, { url: 'https://other.example.test/mcp' });
+    assert.equal(seen[2].session, null);
+    assert.equal(seen[2].url, 'https://other.example.test/mcp');
+    process.env.MEMECOINAPI_URL = 'https://staging.example.test/';
+    await forward({ jsonrpc: '2.0', id: 4, method: 'ping' });
+    assert.equal(seen[3].url, 'https://staging.example.test/mcp');
+    assert.equal(seen[3].session, 'sess-staging');
+  } finally {
+    delete process.env.MEMECOINAPI_URL;
+    globalThis.fetch = original;
+  }
+});
