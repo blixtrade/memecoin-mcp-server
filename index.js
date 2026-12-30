@@ -1,5 +1,4 @@
-import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
-import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
+import { API, KEY_URL, MemecoinApiError } from './lib/client.js';
 export { API, KEY_URL, MemecoinApiError };
 
 export const MCP_URL = API + '/mcp';
