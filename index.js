@@ -5,17 +5,20 @@ export { API, KEY_URL, MemecoinApiError };
 export const MCP_URL = API + '/mcp';
 export const USAGE = 'Usage: memecoin-mcp-server   (stdio MCP server; forwards to ' + 'https://api.memecoinapi.com/mcp)';
 
-let session = null;
+const sessions = new Map();
 
 /** Forward one JSON-RPC message to the hosted MCP server. Returns the reply objects (none for a notification). */
-export async function forward(msg, { key = process.env.MEMECOINAPI_KEY, url = MCP_URL, timeoutMs = 30000 } = {}) {
-  const r = await fetch(url, {
+export async function forward(msg, { key = process.env.MEMECOINAPI_KEY, url = (process.env.MEMECOINAPI_URL || API).replace(/\/$/, '') + '/mcp', timeoutMs = 30000 } = {}) {
+  const target = url;
+  const current = sessions.get(target) || null;
+  const r = await fetch(target, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'memecoin-mcp-server', ...(key ? { authorization: 'Bearer ' + key } : {}), ...(session ? { 'mcp-session-id': session } : {}) },
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'memecoin-mcp-server', ...(key ? { authorization: 'Bearer ' + key } : {}), ...(current ? { 'mcp-session-id': current } : {}) },
     body: JSON.stringify(msg),
     signal: AbortSignal.timeout(timeoutMs),
   });
-  session = r.headers.get('mcp-session-id') || session;
+  const next = r.headers.get('mcp-session-id');
+  if (next) sessions.set(target, next);
   if (r.status === 202) return [];
   const text = await r.text();
   if (!text.trim()) return [];
