@@ -73,6 +73,17 @@ claude mcp add memecoin -e MEMECOINAPI_KEY=c2a_your_key -- npx -y memecoin-mcp-s
 
 Then ask things like *"Is 8o9Y...pump safe to buy?"*, *"Who were the first buyers of this coin?"* or *"What is trending on pump.fun right now?"*. The tool list comes from the server, so new endpoints show up without updating this package. Details: [memecoinapi.com/mcp](https://memecoinapi.com/mcp/).
 
+### CLI options
+
+Use either flag on its own or combine them. This example uses a custom gateway with a 60-second timeout per request.
+
+```bash
+npx -y memecoin-mcp-server --url https://gateway.example.com/mcp --timeout 60000
+```
+
+- `--url <endpoint>` overrides the hosted MCP endpoint. The URL must start with `http://` or `https://`. Choose a trusted gateway because the bridge sends it any configured API key.
+- `--timeout <ms>` sets the request timeout in milliseconds. Use a positive integer. The default is `30000` (30 seconds).
+
 ## More free tools
 
 - [memecoin-api](https://github.com/blixtrade/memecoin-api)
