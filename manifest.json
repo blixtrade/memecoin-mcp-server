@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "memecoin-mcp-server",
   "display_name": "Memecoin API MCP Server",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Solana & pump.fun memecoin MCP server: launches, safety scores, holders, bundles, devs, wallet PnL.",
   "author": {
     "name": "Blix Trade",

@@ -3,7 +3,7 @@
   "name": "io.github.blixtrade/memecoin-mcp-server",
   "title": "Memecoin API MCP Server (Hosted & Stdio)",
   "description": "Full Memecoin API MCP server for Claude, Cursor & Windsurf: pump.fun launches, rug checks, holders, bundles, dev history, wallet PnL & trending coins.",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "websiteUrl": "https://blixtrade.github.io/memecoin-mcp-server/",
   "repository": {
     "url": "https://github.com/blixtrade/memecoin-mcp-server",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "memecoin-mcp-server",
-      "version": "1.0.0",
+      "version": "1.0.3",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
